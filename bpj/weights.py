@@ -23,6 +23,10 @@ def empty(d, W, H, lh, V, lv):
     o["air conditioning, pressurization, ice protection"] = 26 * f["cabin_ft"] + 0.15 * w.S
     o["furnishings+equipment"] = 62 * d["pax_max"] + 32 * f["cabin_ft"]
     o["paint, oxygen, fire, misc"] = 0.012 * W
+    if "hybrid" in d:
+        q = d["hybrid"]
+        o["DMVE pods (placeholder)"] = q["n"] * q["pod_lb"]
+        o["generators+power electronics"] = q["generator_kw"] / q["kw_per_kg"] * 2.2046
     return o
 
 def oew(d, W, *t):

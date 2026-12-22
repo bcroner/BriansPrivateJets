@@ -22,6 +22,8 @@ def cg_items(d, W, xw, T):
            "engines (installed)": xe, "nacelles+pylons": xe, "fuel system": xc, "flight controls+hydraulics": .55 * L,
            "electrical": .42 * L, "avionics": 0.13 * L, "air conditioning, pressurization, ice protection": .56 * L,
            "furnishings+equipment": cab, "paint, oxygen, fire, misc": .45 * L}
+    if "hybrid" in d:
+        y = d["hybrid"]["y_ft"]; pos["DMVE pods (placeholder)"] = xw + y * w.tan_le + 0.35 * w.chord(y); pos["generators+power electronics"] = d["hybrid"]["generator_x_ft"]
     items = [(k, v, pos[k]) for k, v in e_w.items()]
     items.append(("weight growth margin", d.get("weight_margin", 0) * sum(e_w.values()), sum(i[1] * i[2] for i in items) / sum(e_w.values())))
     return items + [("crew", d["crew"] * 200, 8.6), ("operating items", 110, cab)]
