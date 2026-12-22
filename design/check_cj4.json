@@ -1,0 +1,77 @@
+{
+ "name": "Citation CJ4 (check case)",
+ "_note": "Published: MTOW, area, span, sweep, length, thrust, fuel, max payload. Everything else is our estimate.",
+ "crew": 2,
+ "pax_max": 8,
+ "pax_design": 4,
+ "pax_lb": 200,
+ "max_payload_lb": 2200,
+ "design_range_nm": 1926,
+ "mmo": 0.77,
+ "cruise_mach": 0.75,
+ "max_alt_ft": 45000,
+ "fuselage": {
+  "length_ft": 53.33,
+  "dia_ft": 5.35,
+  "nose_ft": 11.0,
+  "cabin_ft": 17.3,
+  "cabin_alt_ft": 8000
+ },
+ "wing": {
+  "area_ft2": 330,
+  "ar": 7.83,
+  "taper": 0.32,
+  "sweep_c4_deg": 12.5,
+  "tc_root": 0.14,
+  "tc_tip": 0.11,
+  "dihedral_deg": 4.0,
+  "clmax_clean": 1.45,
+  "clmax_to": 1.75,
+  "clmax_land": 2.1
+ },
+ "htail": {
+  "vol": 0.75,
+  "ar": 4.5,
+  "taper": 0.45,
+  "sweep_c4_deg": 20,
+  "tc": 0.1
+ },
+ "vtail": {
+  "vol": 0.075,
+  "ar": 1.15,
+  "taper": 0.7,
+  "sweep_c4_deg": 40,
+  "tc": 0.11
+ },
+ "engine": {
+  "n": 2,
+  "thrust_lbf": 3621,
+  "dry_lb": 660,
+  "bpr": 3.0,
+  "nac_len_ft": 7.6,
+  "nac_dia_ft": 2.75,
+  "y_ft": 4.4,
+  "x_front_ft": 34.0,
+  "z_ft": 1.3,
+  "flat_factor": 1.45,
+  "tsfc_a": 0.50,
+  "tsfc_b": 0.60
+ },
+ "gear": {
+  "main_track_ft": 12.33,
+  "nose_x_ft": 6.0,
+  "strut_len_in": 38
+ },
+ "target_static_margin": 0.1,
+ "published": {
+  "mtow_lb": 17110,
+  "oew_lb": 10300,
+  "fuel_lb": 5828,
+  "range_nm": 1926,
+  "bfl_ft": 3410,
+  "ldg_ft": 2940,
+  "mlw_lb": 15660,
+  "roc_sl_fpm": 3854,
+  "vmax_ktas": 451
+ }
+}

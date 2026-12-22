@@ -1,0 +1,50 @@
+# BriansPrivateJets: BPJ-1
+
+A free, open-source light business jet. Civil use, 8 passengers, two crew, two turbofans. No licensing fees.
+
+![BPJ-1](docs/img/hero.png)
+
+> **Status: concept design, revision 0.1. Do not build or fly from these files.** They fix the size, shape, weights and predicted performance. They do not contain a structure, systems, or manufacturing drawings. See [docs/ROADMAP.md](docs/ROADMAP.md).
+
+| | BPJ-1 (predicted) |
+|---|---|
+| Passengers / crew | 8 / 2 |
+| Range, 4 passengers | 2,000 nm |
+| Range, 8 passengers | 1,610 nm |
+| Cruise / top speed | 401 / 462 kt (Mach 0.70 / 0.78) |
+| Maximum altitude | 45,000 ft |
+| Maximum takeoff weight | 18,200 lb |
+| Operating empty weight | 11,455 lb, including 8% growth margin |
+| Takeoff field, sea level / 5,000 ft | 3,420 / 4,000 ft |
+| Landing distance | 2,870 ft |
+| Engines | 2 × 3,600 lbf class turbofan |
+| Length / span over winglets | 53 ft 8 in / 56 ft 11 in |
+
+Range includes a 100 nm alternate and a 30-minute hold. Expect errors of about 5% on range, 10% on empty weight and 20% on field length; [docs/DESIGN.md](docs/DESIGN.md) shows why.
+
+![Three-view](docs/img/three_view.png)
+
+## What is here
+
+| Path | Contents |
+|---|---|
+| `design/bpj1.json` | Every design input. Change this to change the airplane. |
+| `design/bpj1_results.json` | Computed weights, performance, stability and loads |
+| `design/check_*.json` | Two real jets used to check the method |
+| `bpj/` | Sizing code (Python standard library only) |
+| `cad/build.py`, `cad/out/` | Exterior 3D model: STEP and STL, in mm |
+| `docs/` | Design report and roadmap |
+
+## Run it
+
+```
+pip install -r requirements.txt
+python3 -m bpj                            # size the airplane
+python3 -m bpj design/check_cj4.json      # compare the method with a real jet
+python3 cad/build.py && python3 cad/figures.py
+python3 -m pytest
+```
+
+## License
+
+GNU AGPLv3, see [LICENSE](LICENSE). No warranty. Anyone who builds an aircraft is responsible for its safety, certification, and any third-party patents.

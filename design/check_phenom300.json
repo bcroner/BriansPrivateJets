@@ -1,0 +1,76 @@
+{
+ "name": "Phenom 300 (check case)",
+ "_note": "Published: MTOW, BOW, length, span, thrust, range. Wing area (307 ft2) is from general references; the rest is our estimate.",
+ "crew": 2,
+ "pax_max": 8,
+ "pax_design": 4,
+ "pax_lb": 200,
+ "max_payload_lb": 2416,
+ "design_range_nm": 1903,
+ "mmo": 0.78,
+ "cruise_mach": 0.7,
+ "max_alt_ft": 45000,
+ "fuselage": {
+  "length_ft": 51.3,
+  "dia_ft": 5.75,
+  "nose_ft": 11.0,
+  "cabin_ft": 17.2,
+  "cabin_alt_ft": 6600
+ },
+ "wing": {
+  "area_ft2": 307,
+  "ar": 8.9,
+  "taper": 0.3,
+  "sweep_c4_deg": 23,
+  "tc_root": 0.14,
+  "tc_tip": 0.11,
+  "dihedral_deg": 4.0,
+  "clmax_clean": 1.45,
+  "clmax_to": 1.75,
+  "clmax_land": 2.1
+ },
+ "htail": {
+  "vol": 0.75,
+  "ar": 4.5,
+  "taper": 0.45,
+  "sweep_c4_deg": 25,
+  "tc": 0.1
+ },
+ "vtail": {
+  "vol": 0.075,
+  "ar": 1.15,
+  "taper": 0.7,
+  "sweep_c4_deg": 40,
+  "tc": 0.11
+ },
+ "engine": {
+  "n": 2,
+  "thrust_lbf": 3360,
+  "dry_lb": 700,
+  "bpr": 2.6,
+  "nac_len_ft": 7.8,
+  "nac_dia_ft": 2.8,
+  "y_ft": 4.65,
+  "x_front_ft": 33.0,
+  "z_ft": 1.35,
+  "flat_factor": 1.45,
+  "tsfc_a": 0.50,
+  "tsfc_b": 0.60
+ },
+ "gear": {
+  "main_track_ft": 11.0,
+  "nose_x_ft": 6.0,
+  "strut_len_in": 38
+ },
+ "target_static_margin": 0.1,
+ "published": {
+  "mtow_lb": 17968,
+  "oew_lb": 11583,
+  "range_nm": 1903,
+  "bfl_ft": 3138,
+  "ldg_ft": 2220,
+  "mlw_lb": 16865,
+  "roc_sl_fpm": 4000,
+  "vmax_ktas": 453
+ }
+}
