@@ -121,7 +121,7 @@ GrabABot has a [simulated 44-hour shift](https://github.com/bcroner/GrabABot/blo
 - Two robots cope; one does not, because a single failure ends service. Docks at both ends of the cabin, as drawn here, work far better than two forward.
 - **The aisle is the bottleneck.** It is 20 in wide, and a robot is in it about 55% of the time. Robots must be about 16 in wide or less, with a way to let people past.
 - A robot can take 47 seconds to get back to its dock when the seat belt sign comes on.
-- A 1 kWh battery each is enough. Average power is about 0.17 kW each, well under the 0.8 kW allowed here.
+- Each dock needs a 2 kW charger with a 1 kWh robot battery, so one robot can cover if the other fails. Average power is about 0.17 kW each, well under the 0.8 kW allowed here.
 
 Robot weight (160 lb), dock weight (60 lb) and power (0.8 kW) are placeholders, because no robot has been built. No AGI exists to run one. Run `python3 -m bpj.crew` to repeat the comparison.
 
