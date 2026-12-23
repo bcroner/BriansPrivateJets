@@ -85,4 +85,6 @@ This leaves out reserves, climb and wind. BPJ-1H is 29% fuel. A real circumnavig
 
 A result above 100% would need independent replication before anyone relies on it.
 
+Full procedure: [BENCH_TEST.md](BENCH_TEST.md).
+
 Run the study with `python3 -m bpj.hybrid`. All numbers are in `design/bpj1h_results.json`. The accuracy limits in [DESIGN.md](DESIGN.md) apply here too.

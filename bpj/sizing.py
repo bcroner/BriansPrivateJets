@@ -53,7 +53,7 @@ def report(d, r):
     full = perf.mission(d, p, min(W, r["oew"] + 1600 + r["fuel_max"]), r["oew"] + 1600)
     ferry = perf.mission(d, p, min(W, r["oew"] + r["fuel_max"]), r["oew"])
     s = struct.loads(d, W, mzfw, d["max_alt_ft"])
-    x_main = aft + 0.13 * w.mac + 0.25; nx = d["gear"]["nose_x_ft"]
+    x_main = aft + d["gear"].get("aft_of_cg_ft", 0.13 * w.mac + 0.25); nx = d["gear"]["nose_x_ft"]
     nose = lambda x: 100 * (x_main - x) / (x_main - nx)
     return {
       "name": d["name"],

@@ -15,7 +15,7 @@ def cd0(d, H, V, h, m):
         # 15 percent of chord laminar
         c = 0.85 * cf(u * s.mac, m) + 0.15 * 1.328 / math.sqrt(u * s.mac * .15)
         return c * max(ff, 1.0) * q * Swet / w.S
-    Sexp = w.S - f["dia_ft"] * w.chord(f["dia_ft"] / 2)
+    Sexp = w.S - f["dia_ft"] * w.chord(f["dia_ft"] / 2) + geom.te_extension(d)[2]
     out["wing"] = surf(w, 2.05 * Sexp, 1.05)
     out["htail"] = surf(H, 2.05 * H.S, 1.04)
     out["vtail"] = surf(V, 2.05 * V.S, 1.04)

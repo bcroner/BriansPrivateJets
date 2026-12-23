@@ -31,6 +31,18 @@ def wing(d):
     w = d["wing"]
     return Surface(w["area_ft2"], w["ar"], w["taper"], w["sweep_c4_deg"], w["tc_root"], w["tc_tip"])
 
+def te_extension(d):
+    """Inboard trailing-edge extension that gives the main gear structure to mount on.
+    Returns (added root chord, spanwise station where it ends, total area for both sides)."""
+    e = d["wing"].get("te_ext")
+    if not e: return 0.0, 0.0, 0.0
+    return e["root_ft"], e["y_end_ft"], e["root_ft"] * e["y_end_ft"]
+
+def te_x(d, y):
+    """Trailing edge, ft aft of the root leading edge."""
+    w = wing(d); a, ye, _ = te_extension(d)
+    return y * w.tan_le + w.chord(y) + (a * (1 - y / ye) if ye and y < ye else 0)
+
 def tails(d, x_wing_ac):
     """Size both tails from volume coefficients. Fin tip ends at the fuselage tail; T-tail on top."""
     w, L = wing(d), d["fuselage"]["length_ft"]

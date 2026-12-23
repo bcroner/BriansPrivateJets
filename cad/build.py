@@ -3,6 +3,7 @@
     python3 -m bpj            # writes design/bpj1_results.json
     python3 cad/build.py      # writes cad/out/*.step, *.stl and docs/img/*.png
     python3 -m bpj.hybrid && python3 cad/build.py bpj1h     # four-engine variant
+    python3 -m bpj.hybrid design/bpj2h.json && python3 -m bpj.gear && python3 cad/build.py bpj2h
 
 Outer shape only (mm in STEP/STL). No internal structure. X aft, Y right, Z up; origin at the nose.
 """
@@ -55,10 +56,18 @@ def build():
     body = fuselage()
     P["fuselage"] = (body, (.95, .95, .96))
     xc = g["wing_x_le"] + .48 * w.cr
-    P["wing_fairing"] = (ellipsoid(xc, zw - .15, .82 * w.cr, .98 * R, .30 * R + .35), (.90, .90, .92))
+    b = d.get("belly_fairing")
+    P["wing_fairing"] = (ellipsoid(b["x_center_ft"], b["z_center_ft"], b["half_length_ft"], b["half_width_ft"], b["half_height_ft"]) if b else ellipsoid(xc, zw - .15, .82 * w.cr, .98 * R, .30 * R + .35), (.90, .90, .92))
     kw = w.ct / 2.837
     for side, n in ((1, "right"), (-1, "left")):
         P[f"wing_{n}"] = (half_surface(w, g["wing_x_le"], zw, d["wing"]["dihedral_deg"], side, .018, twist=(1.5, -1.5)), (.86, .87, .90))
+        ext, ye, _ = geom.te_extension(d)
+        if ye:                                          # inboard trailing-edge extension, same thickness in ft
+            td = math.tan(math.radians(d["wing"]["dihedral_deg"]))
+            def st(y, add):
+                c = w.chord(y); tc = (w.tc_root + (w.tc_tip - w.tc_root) * y / w.semi) * c / (c + add); a0 = math.radians(1.5 - 3 * y / w.semi)
+                return section(c + add, tc, lambda x, z: (g["wing_x_le"] + y * w.tan_le + .25 * c + (x - .25 * c) * math.cos(a0) + z * math.sin(a0), side * y, zw + y * td + z * math.cos(a0) - (x - .25 * c) * math.sin(a0)), .018 * c / (c + add))
+            P[f"wing_{n}"] = (cq.Workplane(obj=cq.Compound.makeCompound([loft([st(0, ext), st(ye, 0)]).val(), loft([st(ye, 0), st(w.semi, 0)]).val()])), (.86, .87, .90))
         # winglet: short blended-look tip fin
         yt = w.semi; zt = zw + yt * math.tan(math.radians(d["wing"]["dihedral_deg"])); xt = g["wing_x_le"] + yt * w.tan_le
         def wl(k, h, out, back):
@@ -101,6 +110,20 @@ def build():
     post = cq.Workplane("XY").box(12 * kx * FT, .12 * FT, 9 * kz * FT).translate((6 * kx * FT, 0, 0))
     P["windshield"] = (skin.intersect(pane).cut(post), (.06, .08, .12))
     return P
+
+def landing_gear():
+    """Extended gear, static height: legs, axles, tires. Doors and braces are not modelled."""
+    o = json.load(open(f"{ROOT}/design/{NAME}_gear.json")); q = d["gear"]; zg = q["ground_z_ft"]; G = {}; grey, black = (.62, .64, .67), (.08, .08, .09)
+    cyl = lambda p, v, r, h: cq.Solid.makeCylinder(r * FT, h * FT, V3(*[a * FT for a in p]), V3(*v))
+    def leg(name, x, y, D, B, gap, top, r):
+        D, B = D / 12, B / 12; za = zg + D / 2; h = (gap + B) / 2
+        G[name + "_leg"] = (cq.Workplane(obj=cyl((x, y, za), (0, 0, 1), r, top - za)), grey)
+        G[name + "_axle"] = (cq.Workplane(obj=cyl((x, y - h, za), (0, 1, 0), r * .6, 2 * h)), grey)
+        for k, s in (("a", -1), ("b", 1)):
+            t = cq.Workplane(obj=cyl((x, y + s * h - B / 2, za), (0, 1, 0), D / 2, B)).edges().fillet(B * .28 * FT); G[f"{name}_tire_{k}"] = (t, black)
+            G[f"{name}_hub_{k}"] = (cq.Workplane(obj=cyl((x, y + s * h - B * .54, za), (0, 1, 0), D * .27, B * 1.08)), grey)
+    for s, n in ((1, "main_right"), (-1, "main_left")): leg(n, o["main_x_ft"], s * q["pivot_y_ft"], *o["main_tire_in"], q["wheel_gap_ft"], o["leg_pivot_z_ft"] + .3, .30)
+    leg("nose", o["nose_x_ft"], 0, *o["nose_tire_in"], .3, -2.2, .20); return G
 
 def mesh(shape, tol=4.0):
     import vtk
@@ -145,3 +168,10 @@ if __name__ == "__main__":
     V = {"hero": ((-1, -.95, .42), (0, 0, 1), 17, (1600, 900), S), "rear": ((1, .9, .55), (0, 0, 1), 15, (1600, 900), S),
                "top": ((0, 0, 1), (-1, 0, 0), 31, (1100, 1100), W), "side": ((0, -1, 0), (0, 0, 1), 11, (1600, 600), W), "front": ((-1, 0, 0), (0, 0, 1), 11, (1600, 600), W)}
     render(P, V if NAME == "bpj1" else {f"{NAME}_{k}": V[k] for k in (("hero", "front") if NAME == "bpj1h" else V)})
+    if NAME == "bpj2h":
+        G = landing_gear(); ga = cq.Assembly(name="BPJ-2H landing gear")
+        for k, (q, c) in G.items():
+            if not all(v.isValid() and v.Volume() > 0 for v in q.vals()): raise SystemExit(f"bad solid: {k}")
+            ga.add(q, name=k, color=cq.Color(*c))
+        ga.export(f"{ROOT}/cad/out/{NAME}_landing_gear.step")
+        render({**P, **G}, {f"{NAME}_gear": ((-1, -.85, .10), (0, 0, 1), 16.5, (1600, 900), S), f"{NAME}_gear_front": V["front"], f"{NAME}_gear_side": V["side"]})
