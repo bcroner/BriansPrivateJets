@@ -34,7 +34,7 @@ The project's intended design has four engines: two jets and two electric Dark M
 
 ## Large-cabin version: BPJ-2H
 
-A 12-passenger, long-range hybrid in the size class of a Gulfstream G700, with its own shape. It is sized to fly around the world nonstop **on the assumption that the DMVE is 10 times as efficient as energy conservation allows from onboard power.** That is a project assumption, not a test result. With the jets alone it could fly about 4,500 nm. See [docs/BPJ-2H.md](docs/BPJ-2H.md).
+A 12-passenger, long-range hybrid in the size class of a Gulfstream G700, with its own shape. It is sized to fly around the world nonstop **on the assumption that the DMVE is 10 times as efficient as energy conservation allows from onboard power.** That is a project assumption, not a test result. With the jets alone it could fly about 4,200 nm before reserves. See [docs/BPJ-2H.md](docs/BPJ-2H.md).
 
 ![BPJ-2H](docs/img/bpj2h_hero.png)
 
@@ -49,7 +49,8 @@ A 12-passenger, long-range hybrid in the size class of a Gulfstream G700, with i
 | `design/check_*.json` | Three real jets used to check the method |
 | `bpj/` | Sizing code (Python standard library only) |
 | `cad/build.py`, `cad/out/` | Exterior 3D model: STEP and STL, in mm |
-| `docs/` | Design report and roadmap |
+| `bench/` | Analysis tool for DMVE bench tests |
+| `docs/` | Design reports, [DMVE bench test](docs/BENCH_TEST.md) and roadmap |
 
 ## Run it
 
@@ -61,6 +62,9 @@ python3 cad/build.py && python3 cad/figures.py
 python3 -m bpj.hybrid                     # four-engine hybrid study
 python3 cad/build.py bpj1h && python3 cad/hybrid_figure.py
 python3 -m bpj.hybrid design/bpj2h.json   # large-cabin hybrid
+python3 -m bpj.gear                       # its landing gear checks
+python3 cad/cabin_and_rig.py              # cabin plan and test-rig drawing
+python3 bench/analyze.py --demo           # DMVE test analysis on invented data
 python3 cad/build.py bpj2h && python3 cad/bpj2h_figures.py
 python3 -m pytest
 ```

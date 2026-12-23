@@ -1,0 +1,49 @@
+{
+ "cg_fwd_ft": 51.05620365733691,
+ "cg_aft_ft": 52.28233454866309,
+ "main_x_ft": 55.38233454866309,
+ "nose_x_ft": 10.0,
+ "track_ft": 13.4,
+ "wheelbase_ft": 45.38233454866309,
+ "main_tire_in": [
+  36.08550375596011,
+  11.695783659485333
+ ],
+ "nose_tire_in": [
+  25.613602828555763,
+  6.937321766722937
+ ],
+ "main_leg_ft": 4.467569464698038,
+ "leg_pivot_z_ft": -3.0288678788036236,
+ "stroke_in": 15.527950310559003,
+ "half_wheel_set_ft": 1.2246486382904442,
+ "nose_load_pct": [
+  6.8308517638639765,
+  9.532631880555432
+ ],
+ "tipback_deg": 19.005984196036792,
+ "tail_strike_deg": 12.708050750752532,
+ "turnover_deg": 56.32616272236165,
+ "pod_clearance_static_ft": 2.845684761957523,
+ "pod_clearance_worst_ft": 2.038462144761855,
+ "pod_roll_deg": 20.017200292711543,
+ "wingtip_roll_deg": 11.67760687873591,
+ "gear_position_in_local_chord": 0.7893908193461546,
+ "stowed_wheel_inner_y_ft": 0.7288678788036238,
+ "stowed_wheel_top_z_ft": -2.745351361709556,
+ "stowed_wheel_bottom_z_ft": -5.194648638290444,
+ "cabin_floor_z_ft": -2.45,
+ "fairing_fit": 0.924383777862259,
+ "checks": {
+  "wheels_inside_fairing": true,
+  "nose_load": true,
+  "tipback_exceeds_15_and_tail_angle": true,
+  "tail_strike_10": true,
+  "turnover_63": true,
+  "pod_clear_flat_tire_6in": true,
+  "pod_roll_8": true,
+  "gear_on_wing_structure": true,
+  "wheels_clear_each_other": true,
+  "wheels_below_floor": true
+ }
+}
