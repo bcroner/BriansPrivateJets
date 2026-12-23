@@ -14,7 +14,7 @@
  "electrical_lb": 2300,
  "avionics_lb": 1500,
  "interior_lb": 7500,
- "operating_items_lb": 2600,
+ "operating_items_lb": 3040,
  "excrescence": 0.09,
  "fuselage": {
   "length_ft": 103,

@@ -1,39 +1,39 @@
 {
- "cg_fwd_ft": 51.05620365733691,
- "cg_aft_ft": 52.28233454866309,
- "main_x_ft": 55.38233454866309,
+ "cg_fwd_ft": 50.985364928988595,
+ "cg_aft_ft": 52.20370242269579,
+ "main_x_ft": 55.30370242269579,
  "nose_x_ft": 10.0,
  "track_ft": 13.4,
- "wheelbase_ft": 45.38233454866309,
+ "wheelbase_ft": 45.30370242269579,
  "main_tire_in": [
-  36.08550375596011,
-  11.695783659485333
+  36.08405721307644,
+  11.695069238848733
  ],
  "nose_tire_in": [
-  25.613602828555763,
-  6.937321766722937
+  25.618760297906775,
+  6.9394504517655875
  ],
- "main_leg_ft": 4.467569464698038,
+ "main_leg_ft": 4.467629737318191,
  "leg_pivot_z_ft": -3.0288678788036236,
  "stroke_in": 15.527950310559003,
- "half_wheel_set_ft": 1.2246486382904442,
+ "half_wheel_set_ft": 1.2245891032373946,
  "nose_load_pct": [
-  6.8308517638639765,
-  9.532631880555432
+  6.842707845544638,
+  9.531974789645092
  ],
  "tipback_deg": 19.005984196036792,
- "tail_strike_deg": 12.708050750752532,
- "turnover_deg": 56.32616272236165,
+ "tail_strike_deg": 12.678927059313063,
+ "turnover_deg": 56.32695033223901,
  "pod_clearance_static_ft": 2.845684761957523,
- "pod_clearance_worst_ft": 2.038462144761855,
- "pod_roll_deg": 20.017200292711543,
- "wingtip_roll_deg": 11.67760687873591,
- "gear_position_in_local_chord": 0.7893908193461546,
- "stowed_wheel_inner_y_ft": 0.7288678788036238,
- "stowed_wheel_top_z_ft": -2.745351361709556,
- "stowed_wheel_bottom_z_ft": -5.194648638290444,
+ "pod_clearance_worst_ft": 2.0384772129168933,
+ "pod_roll_deg": 20.017063028721303,
+ "wingtip_roll_deg": 11.677590413864449,
+ "gear_position_in_local_chord": 0.78940555144985,
+ "stowed_wheel_inner_y_ft": 0.728867878803624,
+ "stowed_wheel_top_z_ft": -2.7454108967626056,
+ "stowed_wheel_bottom_z_ft": -5.194589103237394,
  "cabin_floor_z_ft": -2.45,
- "fairing_fit": 0.924383777862259,
+ "fairing_fit": 0.9215024471303546,
  "checks": {
   "wheels_inside_fairing": true,
   "nose_load": true,

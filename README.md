@@ -34,7 +34,7 @@ The project's intended design has four engines: two jets and two electric Dark M
 
 ## Large-cabin version: BPJ-2H
 
-A 12-passenger, long-range hybrid in the size class of a Gulfstream G700, with its own shape. It is sized to fly around the world nonstop **on the assumption that the DMVE is 10 times as efficient as energy conservation allows from onboard power.** That is a project assumption, not a test result. With the jets alone it could fly about 4,200 nm before reserves. See [docs/BPJ-2H.md](docs/BPJ-2H.md).
+A 12-passenger, long-range hybrid in the size class of a Gulfstream G700, with its own shape. It is sized to fly around the world nonstop **on the assumption that the DMVE is 10 times as efficient as energy conservation allows from onboard power.** That is a project assumption, not a test result. With the jets alone it could fly about 4,100 nm before reserves. It carries 6 human pilots and 2 [GrabABot](https://github.com/bcroner/GrabABot) robot attendants, which are not built yet. See [docs/BPJ-2H.md](docs/BPJ-2H.md).
 
 ![BPJ-2H](docs/img/bpj2h_hero.png)
 
@@ -63,6 +63,7 @@ python3 -m bpj.hybrid                     # four-engine hybrid study
 python3 cad/build.py bpj1h && python3 cad/hybrid_figure.py
 python3 -m bpj.hybrid design/bpj2h.json   # large-cabin hybrid
 python3 -m bpj.gear                       # its landing gear checks
+python3 -m bpj.crew                       # human and robot crew options
 python3 cad/cabin_and_rig.py              # cabin plan and test-rig drawing
 python3 bench/analyze.py --demo           # DMVE test analysis on invented data
 python3 cad/build.py bpj2h && python3 cad/bpj2h_figures.py

@@ -4,10 +4,10 @@
  "zones": [
   {"name": "Entry + galley", "ft": 6.5},
   {"name": "Forward lavatory", "ft": 3.5},
-  {"name": "Crew rest: 3 bunks", "ft": 4.0, "bunks": 3},
+  {"name": "Crew rest: 4 bunks", "ft": 4.0, "bunks": 4},
   {"name": "Suites", "ft": 39.0, "rows": 6},
   {"name": "Aft lavatory", "ft": 4.0}
  ],
  "people": 18, "water_gal_per_person_day": 2.0, "food_lb_per_person_day": 5.0, "trip_hours": 44.4, "supplies_margin": 1.5,
- "pilots": 4, "pilots_on_duty": 2
+ "pilots": 6, "pilots_on_duty": 2
 }
