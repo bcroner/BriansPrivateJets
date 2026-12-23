@@ -1,0 +1,50 @@
+[
+ {
+  "name": "4 pilots + 2 human attendants (before)",
+  "pilots": 4,
+  "attendants": 2,
+  "robots": 0,
+  "crew_and_items_lb": 3800,
+  "fuel_lb": 25725.69424615935,
+  "range_nm": 36242.32114527188,
+  "hours_at_controls_each": 22.192787320840136,
+  "bunks_needed": 3,
+  "robot_fuel_lb": 0.0
+ },
+ {
+  "name": "6 pilots + 2 robots (selected)",
+  "pilots": 6,
+  "attendants": 0,
+  "robots": 2,
+  "crew_and_items_lb": 4240,
+  "fuel_lb": 25286.821832849193,
+  "range_nm": 35398.098502967274,
+  "hours_at_controls_each": 14.795191547226757,
+  "bunks_needed": 4,
+  "robot_fuel_lb": 35.508459713344216
+ },
+ {
+  "name": "4 pilots + 2 robots",
+  "pilots": 4,
+  "attendants": 0,
+  "robots": 2,
+  "crew_and_items_lb": 3720,
+  "fuel_lb": 25800.255355405912,
+  "range_nm": 36355.90966803432,
+  "hours_at_controls_each": 22.192787320840136,
+  "bunks_needed": 2,
+  "robot_fuel_lb": 35.508459713344216
+ },
+ {
+  "name": "No human crew, 4 robots (long-term goal)",
+  "pilots": 0,
+  "attendants": 0,
+  "robots": 4,
+  "crew_and_items_lb": 3120,
+  "fuel_lb": 26387.705075670834,
+  "range_nm": 37423.518248183536,
+  "hours_at_controls_each": null,
+  "bunks_needed": 0,
+  "robot_fuel_lb": 71.01691942668843
+ }
+]

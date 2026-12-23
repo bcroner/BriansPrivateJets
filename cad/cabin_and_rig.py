@@ -19,8 +19,8 @@ def cabin():
             for y in (-h, h): ax.plot([xe - .9, xe + .9], [y, y], color="#b3261e", lw=6, solid_capstyle="butt")
             ax.text(xe, -h - .75, "overwing exit, each side", ha="center", color="#b3261e", fontsize=9)
         elif "galley" in z["name"].lower(): box(x + 3.2, -h, w - 3.2, s, "Galley"); box(x + 3.2, h - s, w - 3.2, s, "Galley"); ax.plot([x + .2, x + 3], [-h, -h], color="#b3261e", lw=6, solid_capstyle="butt"); ax.text(x + 1.6, -h - .75, "entry door", ha="center", color="#b3261e", fontsize=9)
-        elif "Crew" in z["name"]: box(x, -h, w, s, "Crew rest\n2 bunks", fs=8); box(x, h - s, w, s, "Crew rest\n1 bunk", fs=8)
-        else: box(x, -h, w, s, "Lavatory", fs=8); box(x, h - s, w, s, "Closet", fs=8)
+        elif "Crew" in z["name"]: box(x, -h, w, s, "Crew rest\n2 bunks", fs=8); box(x, h - s, w, s, "Crew rest\n2 bunks", fs=8)
+        else: box(x, -h, w, s, "Lavatory", fs=8); box(x, h - s, w, s, "Robot dock\n+ closet", "#dcefe3", fs=8)
         x += w
     ax.annotate("", (0, h + .8), (x, h + .8), arrowprops=dict(arrowstyle="<->", color="#333")); ax.text(x / 2, h + 1.35, f"Cabin {x:.0f} ft (17.4 m), {W} ft wide inside, 6 ft 3 in high", ha="center")
     ax.text(-.4, 0, "flight\ndeck", ha="right", va="center"); ax.text(x + .4, 0, "baggage", va="center"); ax.set(xlim=(-3.5, x + 5), ylim=(-h - 1.4, h + 2.2)); ax.set_aspect("equal"); ax.axis("off"); fig.tight_layout(); fig.savefig(I + "bpj2h_cabin.png", dpi=130); plt.close(fig)

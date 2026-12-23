@@ -1,0 +1,10 @@
+{
+ "_note": "Robot weight, dock weight and power are placeholders: no robot has been built.",
+ "robot_lb": 160, "dock_lb": 60, "robot_avg_kw": 0.8, "supplies_lb_per_person": 60, "base_operating_items_lb": 1520,
+ "options": [
+  {"name": "4 pilots + 2 human attendants (before)", "pilots": 4, "attendants": 2, "robots": 0},
+  {"name": "6 pilots + 2 robots (selected)", "pilots": 6, "attendants": 0, "robots": 2},
+  {"name": "4 pilots + 2 robots", "pilots": 4, "attendants": 0, "robots": 2},
+  {"name": "No human crew, 4 robots (long-term goal)", "pilots": 0, "attendants": 0, "robots": 4}
+ ], "selected": 1
+}

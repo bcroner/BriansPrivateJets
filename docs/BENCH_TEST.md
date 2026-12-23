@@ -8,15 +8,15 @@ The one number that matters is
 
     efficiency = thrust (N) x airspeed (m/s) / electrical power (W)
 
-BPJ-2H needs at least 6.0 (600%) to circle the Earth and is designed around 10 (1,000%). An engine using only its own electricity cannot exceed 1.
+BPJ-2H needs at least 6.1 (610%) to circle the Earth and is designed around 10 (1,000%). An engine using only its own electricity cannot exceed 1.
 
 ## What to expect at 100 W
 
-| Airspeed | A perfect ordinary engine | 6.0, minimum for the trip | 10, assumed |
+| Airspeed | A perfect ordinary engine | 6.1, minimum for the trip | 10, assumed |
 |---|---|---|---|
 | 0 | Any value, proves nothing | same | same |
-| 10 m/s | 10 N | 60 N | 100 N |
-| 20 m/s | 5 N | 30 N | 50 N |
+| 10 m/s | 10 N | 61 N | 100 N |
+| 20 m/s | 5 N | 31 N | 50 N |
 | 30 m/s | 3.3 N | 20 N | 33 N |
 
 The gap is huge, so **a modest rig can settle this.** It needs a force error near 0.1 N, not laboratory precision.
@@ -69,7 +69,7 @@ If power is pulsed or at radio frequency, an ordinary wattmeter reads wrong. **M
 | No thrust detected | Any thrust is below the error | Improve the device |
 | Efficiency 1 or less | A normal electric thruster | Put the value in `design/bpj1h.json` studies; jets remain the main engine |
 | Above 1 by more than the error | Extraordinary, and most likely an error | Work through the list below, then have an independent lab repeat it with their own instruments |
-| Above 6, repeated independently | The round-the-world design has a basis | Scale up |
+| Above 6.1, repeated independently | The round-the-world design has a basis | Scale up |
 
 **Usual causes of false thrust:** cables stiffening as they warm, hot air rising, the housing tilting as it heats, magnetic pull between supply wires and the Earth or the stand, electrical noise in the load cell, static charge pulling on nearby walls, and tunnel airflow changing when the device is on.
 
