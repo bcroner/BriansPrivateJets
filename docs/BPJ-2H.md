@@ -114,6 +114,15 @@ The robots are GrabABots, from [bcroner/GrabABot](https://github.com/bcroner/Gra
 - They work only when parked or in smooth cruise, and lock in their docks otherwise.
 - Pilots, not robots, handle emergencies and exits. Someone must brief passengers and be assigned to the cabin in an emergency.
 
+**What a simulated shift showed**
+
+GrabABot has a [simulated 44-hour shift](https://github.com/bcroner/GrabABot/blob/main/docs/SHIFT_SIM.md) in this cabin, based on assumed demand and service times.
+
+- Two robots cope; one does not, because a single failure ends service. Docks at both ends of the cabin, as drawn here, work far better than two forward.
+- **The aisle is the bottleneck.** It is 20 in wide, and a robot is in it about 55% of the time. Robots must be about 16 in wide or less, with a way to let people past.
+- A robot can take 47 seconds to get back to its dock when the seat belt sign comes on.
+- Each dock needs a 2 kW charger with a 1 kWh robot battery, so one robot can cover if the other fails. Average power is about 0.17 kW each, well under the 0.8 kW allowed here.
+
 Robot weight (160 lb), dock weight (60 lb) and power (0.8 kW) are placeholders, because no robot has been built. No AGI exists to run one. Run `python3 -m bpj.crew` to repeat the comparison.
 
 ## Model check at this size
