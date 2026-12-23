@@ -1,0 +1,92 @@
+{
+ "name": "BPJ-2H",
+ "crew": 6,
+ "pax_max": 16,
+ "pax_design": 12,
+ "pax_lb": 200,
+ "max_payload_lb": 5000,
+ "seat_pitch_ft": 5.6,
+ "bags_lb": 1500,
+ "design_range_nm": 7750,
+ "mmo": 0.9,
+ "cruise_mach": 0.85,
+ "max_alt_ft": 45000,
+ "electrical_lb": 2300,
+ "avionics_lb": 1500,
+ "interior_lb": 7500,
+ "operating_items_lb": 2600,
+ "excrescence": 0.09,
+ "fuselage": {
+  "length_ft": 103,
+  "dia_ft": 8.8,
+  "nose_ft": 16.5,
+  "cabin_ft": 57,
+  "cabin_alt_ft": 5000
+ },
+ "wing": {
+  "area_ft2": 1200,
+  "ar": 8.0,
+  "taper": 0.28,
+  "sweep_c4_deg": 31,
+  "tc_root": 0.13,
+  "tc_tip": 0.1,
+  "dihedral_deg": 3.0,
+  "clmax_clean": 1.4,
+  "clmax_to": 1.75,
+  "clmax_land": 2.1
+ },
+ "htail": {
+  "vol": 0.7,
+  "ar": 4.6,
+  "taper": 0.42,
+  "sweep_c4_deg": 33,
+  "tc": 0.09
+ },
+ "vtail": {
+  "vol": 0.065,
+  "ar": 1.15,
+  "taper": 0.7,
+  "sweep_c4_deg": 38,
+  "tc": 0.1
+ },
+ "engine": {
+  "n": 2,
+  "thrust_lbf": 10000,
+  "dry_lb": 2250,
+  "bpr": 4.8,
+  "nac_len_ft": 12,
+  "nac_dia_ft": 4.1,
+  "y_ft": 7.4,
+  "x_front_ft": 70,
+  "z_ft": 1.9,
+  "flat_factor": 1.15,
+  "tsfc_a": 0.345,
+  "tsfc_b": 0.41
+ },
+ "gear": {
+  "main_track_ft": 15,
+  "nose_x_ft": 10,
+  "strut_len_in": 55
+ },
+ "target_static_margin": 0.08,
+ "winglet_e": 1.07,
+ "weight_margin": 0.05,
+ "mtow_lb": 80000,
+ "mission_eta": 10.0,
+ "hybrid": {
+  "n": 2,
+  "thrust_lbf": 3000,
+  "pod_lb": 900,
+  "y_ft": 15.5,
+  "pod_len_ft": 13,
+  "pod_dia_ft": 2.7,
+  "generator_kw": 1300,
+  "kw_per_kg": 3.0,
+  "generator_x_ft": 76.0,
+  "generator_lb_per_kwh": 0.5,
+  "cruise_alt_ft": 41000,
+  "jets_off_drag": 0.05,
+  "divert_alt_ft": 33000,
+  "divert_mach": 0.74
+ }
+}

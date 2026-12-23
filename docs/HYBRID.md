@@ -54,7 +54,7 @@ The same limit as thrust per kilowatt at cruise speed:
 
 So a DMVE in air has to push on the air, as microwave-plasma and ion thrusters do. High thrust per kilowatt measured on a stationary bench does not carry over to 401 kt.
 
-**Could dark matter supply the missing energy?** Not at the density astronomers infer near Earth (about 0.3 GeV/cm³, moving at about 230 km/s). Matching cruise drag by stopping that flow would need a collector of 2×10¹⁴ m², about 40% of the Earth's surface. Converting all of its mass to energy would still need 112,000 m². No device is known that interacts with it.
+**Could dark matter supply the missing energy?** In this project "dark matter" means anything smaller than a hydrogen atom, which is broader than the astronomers' meaning. No measured supply of usable energy is known for either. For the astronomers' kind, the density inferred near Earth is far too low (about 0.3 GeV/cm³, moving at about 230 km/s). Matching cruise drag by stopping that flow would need a collector of 2×10¹⁴ m², about 40% of the Earth's surface. Converting all of its mass to energy would still need 112,000 m².
 
 ## What would circle the Earth
 

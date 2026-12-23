@@ -27,12 +27,12 @@
   },
   "circumnavigation": {
    "eta": 9.881505067928122,
-   "range_nm": 21639.000000000124,
-   "hours": 55.30347953763856,
+   "range_nm": 21639.000000000102,
+   "hours": 55.3034795376385,
    "fuel_lb": 5454.122122706729,
    "climb_fuel_lb": 385.14883081194785,
-   "cruise_drag_lbf": 1350.7237169410039,
-   "cruise_kw": 125.58656746985666,
+   "cruise_drag_lbf": 1350.723716941004,
+   "cruise_kw": 125.58656746985667,
    "n_per_kw": 47.84205644783396,
    "thrust_shortfall": 0.0,
    "ktas": 401.48974267063494
@@ -53,15 +53,15 @@
   "one_jet_and_both_dmve_failed": 0.04348567941604345
  },
  "climb_rate_41000_fpm": {
-  "all_four": 2841.321819895077,
-  "jets_only": -249.21247861306136,
-  "dmve_only": 280.78737391072696
+  "all_four": 2841.3218198950767,
+  "jets_only": -249.21247861306185,
+  "dmve_only": 280.78737391072644
  },
  "photon_thruster_n_per_kw": 3.33555703802535e-06,
  "perfect_engine_n_per_kw": 4.84157586510909,
  "dark_matter_collector": {
-  "stop_the_flow_m2": 212376929475975.03,
-  "convert_all_mass_m2": 112249.6964122403
+  "stop_the_flow_m2": 212376929475975.06,
+  "convert_all_mass_m2": 112249.69641224033
  },
  "fuel_fraction_needed_pct": {
   "14": 85.20985106110047,
@@ -71,23 +71,23 @@
   "37": 51.47835026082917
  },
  "stability": {
-  "static_margin_aft": 0.10000000000000085,
-  "cg_fwd_pct_mac": 22.814885714953846,
-  "cg_aft_pct_mac": 35.185160953157045,
-  "neutral_point_pct_mac": 45.18516095315713
+  "static_margin_aft": 0.10000000000000138,
+  "cg_fwd_pct_mac": 22.81488571495379,
+  "cg_aft_pct_mac": 35.185160953156945,
+  "neutral_point_pct_mac": 45.18516095315708
  },
  "geometry_ft": {
-  "wing_x_le": 19.122631366212087,
+  "wing_x_le": 19.122631366212097,
   "wing_span": 55.31726674375732,
   "wing_root_chord": 9.455943033120908,
   "wing_tip_chord": 2.8367829099362725,
   "mac": 6.740390162070802,
-  "htail_area": 69.4372142058285,
-  "htail_span": 17.67674924657326,
-  "htail_x_le": 46.63575471672817,
-  "vtail_area": 73.74887910608457,
-  "vtail_height": 9.209300243340818,
-  "vtail_x_le": 38.57872097867947,
-  "main_gear_x": 26.768553721259586
+  "htail_area": 69.43721420582855,
+  "htail_span": 17.676749246573266,
+  "htail_x_le": 46.635754716728165,
+  "vtail_area": 73.74887910608462,
+  "vtail_height": 9.20930024334082,
+  "vtail_x_le": 38.57872097867946,
+  "main_gear_x": 26.76855372125959
  }
 }

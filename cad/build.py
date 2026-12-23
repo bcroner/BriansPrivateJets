@@ -56,13 +56,14 @@ def build():
     P["fuselage"] = (body, (.95, .95, .96))
     xc = g["wing_x_le"] + .48 * w.cr
     P["wing_fairing"] = (ellipsoid(xc, zw - .15, .82 * w.cr, .98 * R, .30 * R + .35), (.90, .90, .92))
+    kw = w.ct / 2.837
     for side, n in ((1, "right"), (-1, "left")):
         P[f"wing_{n}"] = (half_surface(w, g["wing_x_le"], zw, d["wing"]["dihedral_deg"], side, .018, twist=(1.5, -1.5)), (.86, .87, .90))
         # winglet: short blended-look tip fin
         yt = w.semi; zt = zw + yt * math.tan(math.radians(d["wing"]["dihedral_deg"])); xt = g["wing_x_le"] + yt * w.tan_le
         def wl(k, h, out, back):
             c = w.ct * k; return section(c, .09, lambda x, z: (xt + back + x + (w.ct - w.ct), side * (yt + out + z * -.94), zt + h + z * .34), 0)
-        P[f"winglet_{n}"] = (loft([wl(.98, .03, -.05, .03), wl(.42, 2.5, .75, 1.95)]), (.10, .22, .45))
+        P[f"winglet_{n}"] = (loft([wl(.98, .03, -.05, .03), wl(.42, 2.5 * kw, .75 * kw, 1.95 * kw)]), (.10, .22, .45))
     zfin = 0.55 * R - .35
     fin = lambda y: section(V.chord(y), V.tc_root, lambda x, z: (xv + y * V.tan_le + x, z, zfin + y), 0)
     P["fin"] = (loft([fin(0), fin(V.semi)]), (.10, .22, .45))
@@ -89,13 +90,15 @@ def build():
     # glazing: thin caps cut from a slightly larger body
     skin = fuselage(.035).cut(fuselage(-.03, x0=.2, x1=L - .1))
     glass = None
-    for i in range(6):
-        x = (f["nose_ft"] + 3.0 + i * 2.55) * FT
-        c = cq.Workplane("XZ").center(x, .62 * FT).ellipse(.42 * FT, .58 * FT).extrude(2 * R * FT, both=True)
+    big = f["cabin_ft"] > 30; count = 10 if big else 6
+    for i in range(count):
+        x = (f["nose_ft"] + (4.6 + i * 5.1 if big else 3.0 + i * 2.55)) * FT; wp = cq.Workplane("XZ").center(x, (.95 if big else .62) * FT)
+        c = (wp.sketch().rect(2.1 * FT, 1.35 * FT).vertices().fillet(.38 * FT).finalize() if big else wp.ellipse(.42 * FT, .58 * FT)).extrude(2 * R * FT, both=True)
         glass = c if glass is None else glass.add(c)
     P["cabin_windows"] = (cq.Workplane(obj=cq.Compound.makeCompound([skin.intersect(cq.Workplane(obj=s)).val() for s in glass.solids().vals()])), (.06, .08, .12))
-    pane = cq.Workplane("XZ").polyline([(q[0] * FT, q[1] * FT) for q in ((4.3, 2.1), (5.9, 1.05), (8.7, .95), (8.25, 2.0), (6.9, 2.55), (6.5, 4), (4.3, 4))]).close().extrude(2 * R * FT, both=True)
-    post = cq.Workplane("XY").box(12 * FT, .12 * FT, 9 * FT).translate((6 * FT, 0, 0))
+    kx, kz = f["nose_ft"] / 11, R / 2.875
+    pane = cq.Workplane("XZ").polyline([(q[0] * kx * FT, q[1] * kz * FT) for q in ((4.3, 2.1), (5.9, 1.05), (8.7, .95), (8.25, 2.0), (6.9, 2.55), (6.5, 4), (4.3, 4))]).close().extrude(2 * R * FT, both=True)
+    post = cq.Workplane("XY").box(12 * kx * FT, .12 * FT, 9 * kz * FT).translate((6 * kx * FT, 0, 0))
     P["windshield"] = (skin.intersect(pane).cut(post), (.06, .08, .12))
     return P
 
@@ -120,7 +123,7 @@ def render(parts, views):
     for name, (dirn, up, scale, size, bg) in views.items():
         cam = ren.GetActiveCamera(); cam.ParallelProjectionOn(); ren.SetBackground(*bg[0]); ren.SetBackground2(*bg[1]); ren.SetGradientBackground(True)
         n = math.sqrt(sum(q * q for q in dirn)); cam.SetFocalPoint(cx, 0, cz); cam.SetPosition(*(c + 40000 * q / n for c, q in zip((cx, 0, cz), dirn))); cam.SetViewUp(*up)
-        cam.SetParallelScale(scale * FT); win.SetSize(*size); ren.ResetCameraClippingRange()
+        cam.SetParallelScale(scale * L / 50 * FT); win.SetSize(*size); ren.ResetCameraClippingRange()
         ren.RemoveAllLights(); k = vtk.vtkLightKit(); k.AddLightsToRenderer(ren); win.Render()
         im = vtk.vtkWindowToImageFilter(); im.SetInput(win); im.ReadFrontBufferOff(); im.Update()
         wr = vtk.vtkPNGWriter(); wr.SetFileName(f"{ROOT}/docs/img/{name}.png"); wr.SetInputData(im.GetOutput()); wr.Write()
@@ -141,4 +144,4 @@ if __name__ == "__main__":
     W = ((1, 1, 1), (1, 1, 1)); S = ((.86, .90, .95), (.55, .68, .83))
     V = {"hero": ((-1, -.95, .42), (0, 0, 1), 17, (1600, 900), S), "rear": ((1, .9, .55), (0, 0, 1), 15, (1600, 900), S),
                "top": ((0, 0, 1), (-1, 0, 0), 31, (1100, 1100), W), "side": ((0, -1, 0), (0, 0, 1), 11, (1600, 600), W), "front": ((-1, 0, 0), (0, 0, 1), 11, (1600, 600), W)}
-    render(P, V if NAME == "bpj1" else {f"{NAME}_{k}": V[k] for k in ("hero", "front")})
+    render(P, V if NAME == "bpj1" else {f"{NAME}_{k}": V[k] for k in (("hero", "front") if NAME == "bpj1h" else V)})

@@ -61,13 +61,14 @@ def mission(d, p, tow, zfw, mach=None):
         if dt < 1e-6: break
     return {"range_nm": 0.97 * x, "time_min": t, "h_init": h_init, "h_final": h, "ld": sum(lds) / max(len(lds), 1), "ktas": v, "reserve_lb": end - zfw - desc_f}
 
-def field(d, p, W, h=0):
+def field(d, p, W, h=0, extra=0.0):
+    """Balanced field and one-engine-out gradient. extra = DMVE thrust, lbf, which stays on if a jet fails."""
     w = d["wing"]; e = d["engine"]; rho = isa(h)[0]; S = w["area_ft2"]; sig = rho / RHO0
     T = e["n"] * e["thrust_lbf"] * min(1, sig * 1.12)
     cl2 = w["clmax_to"] / 1.44
     cd2 = p.cd(cl2, .2, 0) + 0.020                             # takeoff flap, OEI yaw; gear up
-    gam = T / e["n"] * (e["n"] - 1) * 0.88 / W - cd2 / cl2     # second-segment gradient at V2
-    Tav = .75 * T * (5 + e["bpr"]) / (4 + e["bpr"])
+    gam = T / e["n"] * (e["n"] - 1) * 0.88 / W + extra / W - cd2 / cl2     # second-segment gradient at V2
+    Tav = .75 * T * (5 + e["bpr"]) / (4 + e["bpr"]) + extra
     U = .01 * w["clmax_to"] + .02
     bfl = .863 / (1 + 2.3 * (gam - .024)) * (W / S / (rho * G * cl2) + 35) * (1 / (Tav / W - U) + 2.7) + 655 / math.sqrt(sig)
     return bfl, gam

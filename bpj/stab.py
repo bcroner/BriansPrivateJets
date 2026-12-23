@@ -26,14 +26,14 @@ def cg_items(d, W, xw, T):
         y = d["hybrid"]["y_ft"]; pos["DMVE pods (placeholder)"] = xw + y * w.tan_le + 0.35 * w.chord(y); pos["generators+power electronics"] = d["hybrid"]["generator_x_ft"]
     items = [(k, v, pos[k]) for k, v in e_w.items()]
     items.append(("weight growth margin", d.get("weight_margin", 0) * sum(e_w.values()), sum(i[1] * i[2] for i in items) / sum(e_w.values())))
-    return items + [("crew", d["crew"] * 200, 8.6), ("operating items", 110, cab)]
+    return items + [("crew", d["crew"] * 200, 8.6), ("operating items", d.get("operating_items_lb", 110), cab)]
 
 def envelope(d, W, xw, T, fuel_max):
     """CG (weight, x) over loading states."""
     w = geom.wing(d); f = d["fuselage"]; it = cg_items(d, W, xw, T)
     m0 = sum(i[1] for i in it); M0 = sum(i[1] * i[2] for i in it)
     xf = xw + w.y_mac * w.tan_le + 0.40 * w.mac
-    n = d["pax_max"]; seats = [f["nose_ft"] + 3.5 + (i // 2) * 3.55 for i in range(n)]
+    n = d["pax_max"]; seats = [f["nose_ft"] + 3.5 + (i // 2) * d.get("seat_pitch_ft", 3.55) for i in range(n)]
     out = {"operating empty": (m0, M0 / m0)}
     def add(name, idx, bag, fuel):
         fuel = min(fuel, W - m0 - len(idx) * d["pax_lb"] - bag, fuel_max)
@@ -41,9 +41,10 @@ def envelope(d, W, xw, T, fuel_max):
         M = M0 + sum(seats[i] for i in idx) * d["pax_lb"] + bag * 0.70 * f["length_ft"] + fuel * xf
         out[name] = (m, M / m)
     a = list(range(n))
-    add("8 pax + bags, no fuel", a, 600, 0); add("8 pax + bags, fuel to MTOW", a, 600, 1e9)
-    add("4 front pax, no fuel", a[:4], 0, 0); add("4 rear pax + bags, no fuel", a[4:], 600, 0)
-    add("4 pax, full fuel", a[:4], 0, 1e9); add("no pax, full fuel", [], 0, 1e9); add("no pax, 1,000 lb fuel", [], 0, 1000)
+    bag = d.get("bags_lb", 600); k = n // 2
+    add(f"{n} pax + bags, no fuel", a, bag, 0); add(f"{n} pax + bags, fuel to MTOW", a, bag, 1e9)
+    add(f"{k} front pax, no fuel", a[:k], 0, 0); add(f"{n - k} rear pax + bags, no fuel", a[k:], bag, 0)
+    add(f"{k} pax, full fuel", a[:k], 0, 1e9); add("no pax, full fuel", [], 0, 1e9); add("no pax, 1,000 lb fuel", [], 0, 1000)
     return out
 
 def trim_clh(d, W, x_cg, xw, H, xh):

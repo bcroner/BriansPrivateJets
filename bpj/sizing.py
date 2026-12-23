@@ -8,7 +8,7 @@ def fuel_volume_lb(d):
 
 def place_wing(d, W, fuel):
     """Slide the wing until the aft-most loaded CG gives the target static margin."""
-    w = geom.wing(d); lo, hi = 12.0, 32.0
+    w = geom.wing(d); lo, hi = 0.2 * d["fuselage"]["length_ft"], 0.65 * d["fuselage"]["length_ft"]
     for _ in range(50):
         xw = (lo + hi) / 2; T = geom.tails(d, xw + w.x_ac)
         aft = max(x for _, x in stab.envelope(d, W, xw, T, fuel).values())
