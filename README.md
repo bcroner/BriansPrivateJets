@@ -24,12 +24,21 @@ Range includes a 100 nm alternate and a 30-minute hold. Expect errors of about 5
 
 ![Three-view](docs/img/three_view.png)
 
+## Hybrid version: BPJ-1H
+
+The project's intended design has four engines: two jets and two electric Dark Matter Vectoring Engines (DMVE). All four lift it to 41,000 ft, then it cruises with the jets off. The long-term goal is a nonstop flight around the world.
+
+**The DMVE is unproven and does not exist yet.** With a perfect one, the predicted range is 2,270 nm. Circling the Earth would take about ten times the thrust that energy conservation allows from the onboard generators. See [docs/HYBRID.md](docs/HYBRID.md). The figures in the table at the top are for the two-jet BPJ-1.
+
+![BPJ-1H](docs/img/bpj1h_hero.png)
+
 ## What is here
 
 | Path | Contents |
 |---|---|
 | `design/bpj1.json` | Every design input. Change this to change the airplane. |
 | `design/bpj1_results.json` | Computed weights, performance, stability and loads |
+| `design/bpj1h*.json` | The same for the four-engine hybrid |
 | `design/check_*.json` | Two real jets used to check the method |
 | `bpj/` | Sizing code (Python standard library only) |
 | `cad/build.py`, `cad/out/` | Exterior 3D model: STEP and STL, in mm |
@@ -42,6 +51,8 @@ pip install -r requirements.txt
 python3 -m bpj                            # size the airplane
 python3 -m bpj design/check_cj4.json      # compare the method with a real jet
 python3 cad/build.py && python3 cad/figures.py
+python3 -m bpj.hybrid                     # four-engine hybrid study
+python3 cad/build.py bpj1h && python3 cad/hybrid_figure.py
 python3 -m pytest
 ```
 

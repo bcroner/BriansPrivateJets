@@ -2,6 +2,7 @@
 
     python3 -m bpj            # writes design/bpj1_results.json
     python3 cad/build.py      # writes cad/out/*.step, *.stl and docs/img/*.png
+    python3 -m bpj.hybrid && python3 cad/build.py bpj1h     # four-engine variant
 
 Outer shape only (mm in STEP/STL). No internal structure. X aft, Y right, Z up; origin at the nose.
 """
@@ -10,7 +11,8 @@ import cadquery as cq
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
 from bpj import geom
 FT = 304.8
-d = geom.load(f"{ROOT}/design/bpj1.json"); r = json.load(open(f"{ROOT}/design/bpj1_results.json"))
+NAME = sys.argv[1] if len(sys.argv) > 1 else "bpj1"
+d = geom.load(f"{ROOT}/design/{NAME}.json"); r = json.load(open(f"{ROOT}/design/{NAME}_results.json"))
 f, w, g = d["fuselage"], geom.wing(d), r["geometry_ft"]; R = f["dia_ft"] / 2; L = f["length_ft"]
 V3 = cq.Vector
 
@@ -77,6 +79,13 @@ def build():
         P[f"fan_{n}"] = (cq.Workplane("YZ").circle(.70 * rn * FT).extrude(.05 * FT).translate(((xe + .115 * ln) * FT, side * ye * FT, ze * FT)), (.12, .13, .16))
         ps = lambda y, k: section(ln * k, .09, lambda x, z: (xe + ln * .22 + x, side * y, ze + z), 0)
         P[f"pylon_{n}"] = (loft([ps(R * .55, .66), ps(ye - .80 * rn, .60)]), (.90, .90, .92))
+    if "hybrid" in d:                                    # placeholder envelopes for the DMVE pods
+        q = d["hybrid"]; y = q["y_ft"]; c = w.chord(y); rp = q["pod_dia_ft"] / 2; xl = g["wing_x_le"] + y * w.tan_le
+        zl = zw + y * math.tan(math.radians(d["wing"]["dihedral_deg"])); zp = zl - .06 * c - rp - .30
+        for side, n in ((1, "right"), (-1, "left")):
+            P[f"dmve_pod_{n}"] = (ellipsoid(xl + .30 * c, zp, q["pod_len_ft"] / 2, rp, rp).translate((0, side * y * FT, 0)), (.55, .20, .62))
+            k = lambda z, cc: section(cc, .09, lambda a, b: (xl + .10 * c + a, side * y + b, z), 0)
+            P[f"dmve_pylon_{n}"] = (loft([k(zp + .3 * rp, .50 * c), k(zl, .60 * c)]), (.86, .87, .90))
     # glazing: thin caps cut from a slightly larger body
     skin = fuselage(.035).cut(fuselage(-.03, x0=.2, x1=L - .1))
     glass = None
@@ -118,17 +127,18 @@ def render(parts, views):
 
 if __name__ == "__main__":
     os.makedirs(f"{ROOT}/cad/out", exist_ok=True); os.makedirs(f"{ROOT}/docs/img", exist_ok=True)
-    P = build(); asm = cq.Assembly(name="BPJ-1")
+    P = build(); asm = cq.Assembly(name=d["name"])
     for k, (s, c) in P.items():
         bad = [v for v in s.vals() if not v.isValid()]; vol = sum(v.Volume() for v in s.vals())
         print(f"{k:18s} valid={not bad} volume={vol/FT**3:9.3f} ft3")
         if bad or vol <= 0: raise SystemExit(f"bad solid: {k}")
         asm.add(s, name=k, color=cq.Color(*c))
-    asm.export(f"{ROOT}/cad/out/bpj1_exterior.step")
+    asm.export(f"{ROOT}/cad/out/{NAME}_exterior.step")
     comp = cq.Compound.makeCompound([v for s, _ in P.values() for v in s.vals()]); bb = comp.BoundingBox()
-    cq.exporters.export(cq.Workplane(obj=comp), f"{ROOT}/cad/out/bpj1_exterior.stl", tolerance=6, angularTolerance=.2)
+    cq.exporters.export(cq.Workplane(obj=comp), f"{ROOT}/cad/out/{NAME}_exterior.stl", tolerance=6, angularTolerance=.2)
     dims = {"overall_length_ft": bb.xlen / FT, "span_over_winglets_ft": bb.ylen / FT, "airframe_height_no_gear_ft": bb.zlen / FT}
-    json.dump(dims, open(f"{ROOT}/cad/out/dimensions.json", "w"), indent=1); print(dims)
+    json.dump(dims, open(f"{ROOT}/cad/out/{"" if NAME == "bpj1" else NAME + "_"}dimensions.json", "w"), indent=1); print(dims)
     W = ((1, 1, 1), (1, 1, 1)); S = ((.86, .90, .95), (.55, .68, .83))
-    render(P, {"hero": ((-1, -.95, .42), (0, 0, 1), 17, (1600, 900), S), "rear": ((1, .9, .55), (0, 0, 1), 15, (1600, 900), S),
-               "top": ((0, 0, 1), (-1, 0, 0), 31, (1100, 1100), W), "side": ((0, -1, 0), (0, 0, 1), 11, (1600, 600), W), "front": ((-1, 0, 0), (0, 0, 1), 11, (1600, 600), W)})
+    V = {"hero": ((-1, -.95, .42), (0, 0, 1), 17, (1600, 900), S), "rear": ((1, .9, .55), (0, 0, 1), 15, (1600, 900), S),
+               "top": ((0, 0, 1), (-1, 0, 0), 31, (1100, 1100), W), "side": ((0, -1, 0), (0, 0, 1), 11, (1600, 600), W), "front": ((-1, 0, 0), (0, 0, 1), 11, (1600, 600), W)}
+    render(P, V if NAME == "bpj1" else {f"{NAME}_{k}": V[k] for k in ("hero", "front")})
