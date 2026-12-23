@@ -1,0 +1,84 @@
+{
+ "name": "Gulfstream G700 (check case)",
+ "_note": "Published: weights, fuel, length, span, thrust, cruise Mach, range, takeoff distance. Wing area is the G650 figure (1,283 ft2) from general references. Everything else is our estimate.",
+ "crew": 4,
+ "pax_max": 19,
+ "pax_design": 8,
+ "pax_lb": 200,
+ "max_payload_lb": 6385,
+ "seat_pitch_ft": 4.6,
+ "bags_lb": 1500,
+ "design_range_nm": 7750,
+ "mmo": 0.925,
+ "cruise_mach": 0.85,
+ "max_alt_ft": 51000,
+ "electrical_lb": 2300,
+ "avionics_lb": 1500,
+ "interior_lb": 7500,
+ "operating_items_lb": 700,
+ "excrescence": 0.09,
+ "fuselage": {
+  "length_ft": 104,
+  "dia_ft": 8.9,
+  "nose_ft": 17,
+  "cabin_ft": 57,
+  "cabin_alt_ft": 4850
+ },
+ "wing": {
+  "area_ft2": 1283,
+  "ar": 8.27,
+  "taper": 0.27,
+  "sweep_c4_deg": 33,
+  "tc_root": 0.125,
+  "tc_tip": 0.095,
+  "dihedral_deg": 3.0,
+  "clmax_clean": 1.4,
+  "clmax_to": 1.75,
+  "clmax_land": 2.1
+ },
+ "htail": {
+  "vol": 0.7,
+  "ar": 4.6,
+  "taper": 0.42,
+  "sweep_c4_deg": 33,
+  "tc": 0.09
+ },
+ "vtail": {
+  "vol": 0.065,
+  "ar": 1.15,
+  "taper": 0.7,
+  "sweep_c4_deg": 38,
+  "tc": 0.1
+ },
+ "engine": {
+  "n": 2,
+  "thrust_lbf": 18250,
+  "dry_lb": 4000,
+  "bpr": 4.8,
+  "nac_len_ft": 16,
+  "nac_dia_ft": 5.4,
+  "y_ft": 8.0,
+  "x_front_ft": 69,
+  "z_ft": 2.0,
+  "flat_factor": 1.15,
+  "tsfc_a": 0.345,
+  "tsfc_b": 0.41
+ },
+ "gear": {
+  "main_track_ft": 15,
+  "nose_x_ft": 10,
+  "strut_len_in": 55
+ },
+ "target_static_margin": 0.08,
+ "published": {
+  "mtow_lb": 107600,
+  "oew_lb": 56765,
+  "fuel_lb": 49400,
+  "range_nm": 7750,
+  "bfl_ft": 5995,
+  "ldg_ft": 3150,
+  "mlw_lb": 83500,
+  "vmax_ktas": 516
+ },
+ "winglet_e": 1.07
+}

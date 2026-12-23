@@ -1,6 +1,7 @@
 """BPJ-1H: two jets plus two electric Dark Matter Vectoring Engines (DMVE).
 
-    python3 -m bpj.hybrid
+    python3 -m bpj.hybrid                      # BPJ-1H: what would the DMVE have to do?
+    python3 -m bpj.hybrid design/bpj2h.json    # BPJ-2H: round the world, DMVE efficiency assumed
 
 No DMVE exists and no test data exists, so it is treated as a black box with one unknown:
 
@@ -74,7 +75,7 @@ def takeoff(d, p, W, jets, dmve):
 
 def jets_only_range(d, p, W, zfw):
     """How far the jets alone could go from W at 25,000 ft, keeping no reserve."""
-    S = d["wing"]["area_ft2"]; h, m = 25000, .50; x = 0; v = m * isa(h)[3] * 3600 / perf.NM
+    S = d["wing"]["area_ft2"]; h, m = d["hybrid"].get("divert_alt_ft", 25000), d["hybrid"].get("divert_mach", .50); x = 0; v = m * isa(h)[3] * 3600 / perf.NM
     while W > zfw:
         D = W / perf.ld(p, W, S, h, m)[0]; W -= D * tsfc(d, h, m, D / thrust(d, h, m)) * .1; x += v * .1
     return x
@@ -104,6 +105,22 @@ def breguet(ld, gen=0.40, prop=0.85):
     """Range per unit ln(weight ratio), nm: generator efficiency x electric propulsor efficiency x L/D x fuel energy / g."""
     return ld * gen * prop * 43.2e6 / 9.80665 / 1852
 
+def mission(d):
+    """Round-the-world mission at the assumed efficiency d["mission_eta"], and what happens if that is wrong."""
+    r = setup(d); p, W, E = r["p"], d["mtow_lb"], d["mission_eta"]; f = fly(d, E, r, trace=True); s = sizing.report(d, r); q = d["hybrid"]
+    at = lambda x: min(f["trace"], key=lambda a: abs(a[0] - x))[1]; Wt = W - f["climb_fuel_lb"]; m = d["cruise_mach"]; X = q["n"] * q["thrust_lbf"]
+    used = W - at(EARTH_NM)
+    t = lambda j, k: takeoff(d, p, W, j, k)
+    return {"name": d["name"], "assumed_eta": E, "weights_lb": {"mtow": W, "oew": r["oew"], "fuel": f["fuel_lb"], "payload": d["pax_design"] * d["pax_lb"], "fuel_volume_limit": r["fuel_max"], "components": s["weights_lb"]["components"]},
+      "range_nm": f["range_nm"], "ktas": f["ktas"], "hours_round_world": EARTH_NM / f["ktas"], "fuel_used_round_world_lb": used, "fuel_left_round_world_lb": f["fuel_lb"] - used,
+      "eta_needed_round_world": required_eta(d, r=r), "cruise_drag_lbf": f["cruise_drag_lbf"], "cruise_ld": Wt / f["cruise_drag_lbf"], "cruise_electrical_kw": f["cruise_kw"], "cruise_thrust_power_kw": f["cruise_kw"] * E, "n_per_kw": f["n_per_kw"],
+      "range_by_eta_nm": {str(e): fly(d, e, r)["range_nm"] for e in (4, 6, 8, 10)},
+      "jets_only_range_nm": {str(x): jets_only_range(d, p, at(x) if x else W, f["zfw"]) for x in (0, 5000, 10000, 15000, 20000, 21600)},
+      "climb_rate_41000_fpm": {"all_four": climb_rate(d, p, Wt, 41000, m, E), "jets_only": climb_rate(d, p, Wt, 41000, m, E, dmve=0), "dmve_only": climb_rate(d, p, Wt, 41000, m, E, jets=0)},
+      "takeoff_gradient": {"all_four": t(2, 2), "one_jet_failed": t(1, 2), "one_dmve_failed": t(2, 1), "both_dmve_failed": t(2, 0), "one_jet_and_both_dmve_failed": t(1, 0)},
+      "takeoff_ft": perf.field(d, p, W, 0, X)[0], "takeoff_no_dmve_ft": perf.field(d, p, W)[0], "landing_end_of_trip_ft": perf.landing(d, at(EARTH_NM))[0], "landing_mlw_ft": s["performance"]["landing_ft"],
+      "stability": s["stability"], "structure": s["structure"], "geometry_ft": s["geometry_ft"]}
+
 if __name__ == "__main__":
     path = sys.argv[1] if len(sys.argv) > 1 else "design/bpj1h.json"
-    o = study(geom.load(path)); json.dump(o, open(path.replace(".json", "_results.json"), "w"), indent=1); print(json.dumps(o, indent=1))
+    d = geom.load(path); o = mission(d) if "mission_eta" in d else study(d); json.dump(o, open(path.replace(".json", "_results.json"), "w"), indent=1); print(json.dumps(o, indent=1))

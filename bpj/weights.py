@@ -18,10 +18,10 @@ def empty(d, W, H, lh, V, lv):
     o["nacelles+pylons"] = 0.055 * T
     o["fuel system"] = 0.012 * W
     o["flight controls+hydraulics"] = 0.70 * W ** (2 / 3)
-    o["electrical"] = 560
-    o["avionics"] = 480
+    o["electrical"] = d.get("electrical_lb", 560)
+    o["avionics"] = d.get("avionics_lb", 480)
     o["air conditioning, pressurization, ice protection"] = 26 * f["cabin_ft"] + 0.15 * w.S
-    o["furnishings+equipment"] = 62 * d["pax_max"] + 32 * f["cabin_ft"]
+    o["furnishings+equipment"] = d.get("interior_lb", 62 * d["pax_max"] + 32 * f["cabin_ft"])
     o["paint, oxygen, fire, misc"] = 0.012 * W
     if "hybrid" in d:
         q = d["hybrid"]
@@ -31,4 +31,4 @@ def empty(d, W, H, lh, V, lv):
 
 def oew(d, W, *t):
     """Operating empty weight: empty + crew + unusable fuel, oil and cabin supplies."""
-    return sum(empty(d, W, *t).values()) * (1 + d.get("weight_margin", 0)) + d["crew"] * 200 + 110
+    return sum(empty(d, W, *t).values()) * (1 + d.get("weight_margin", 0)) + d["crew"] * 200 + d.get("operating_items_lb", 110)

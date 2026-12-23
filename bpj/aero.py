@@ -24,12 +24,12 @@ def cd0(d, H, V, h, m):
     fn = e["nac_len_ft"] / e["nac_dia_ft"]
     Sn = 0.9 * math.pi * e["nac_dia_ft"] * e["nac_len_ft"] * e["n"]
     out["nacelles+pylons"] = cf(u * e["nac_len_ft"], m) * (1 + 0.35 / fn) * 1.3 * Sn * 1.15 / w.S
-    out["leaks, gaps, antennas, trim (22%)"] = 0.22 * sum(out.values())
+    out["leaks, gaps, antennas, trim"] = d.get("excrescence", 0.22) * sum(out.values())
     return out
 
 def oswald(d):
     w = geom.wing(d)
-    return 1 / (1.05 + 0.007 * math.pi * w.ar) * (1 - 0.0004 * w.sweep_c4)
+    return 1 / (1.05 + 0.007 * math.pi * w.ar) * (1 - 0.0004 * w.sweep_c4) * d.get("winglet_e", 1.0)
 
 def wave(d, cl, m):
     w = geom.wing(d); c = math.cos(math.radians(w.sweep_c4)); t = (w.tc_root + w.tc_tip) / 2

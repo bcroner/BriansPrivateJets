@@ -32,6 +32,12 @@ The project's intended design has four engines: two jets and two electric Dark M
 
 ![BPJ-1H](docs/img/bpj1h_hero.png)
 
+## Large-cabin version: BPJ-2H
+
+A 12-passenger, long-range hybrid in the size class of a Gulfstream G700, with its own shape. It is sized to fly around the world nonstop **on the assumption that the DMVE is 10 times as efficient as energy conservation allows from onboard power.** That is a project assumption, not a test result. With the jets alone it could fly about 4,500 nm. See [docs/BPJ-2H.md](docs/BPJ-2H.md).
+
+![BPJ-2H](docs/img/bpj2h_hero.png)
+
 ## What is here
 
 | Path | Contents |
@@ -39,7 +45,8 @@ The project's intended design has four engines: two jets and two electric Dark M
 | `design/bpj1.json` | Every design input. Change this to change the airplane. |
 | `design/bpj1_results.json` | Computed weights, performance, stability and loads |
 | `design/bpj1h*.json` | The same for the four-engine hybrid |
-| `design/check_*.json` | Two real jets used to check the method |
+| `design/bpj2h*.json` | The large-cabin hybrid |
+| `design/check_*.json` | Three real jets used to check the method |
 | `bpj/` | Sizing code (Python standard library only) |
 | `cad/build.py`, `cad/out/` | Exterior 3D model: STEP and STL, in mm |
 | `docs/` | Design report and roadmap |
@@ -53,6 +60,8 @@ python3 -m bpj design/check_cj4.json      # compare the method with a real jet
 python3 cad/build.py && python3 cad/figures.py
 python3 -m bpj.hybrid                     # four-engine hybrid study
 python3 cad/build.py bpj1h && python3 cad/hybrid_figure.py
+python3 -m bpj.hybrid design/bpj2h.json   # large-cabin hybrid
+python3 cad/build.py bpj2h && python3 cad/bpj2h_figures.py
 python3 -m pytest
 ```
 

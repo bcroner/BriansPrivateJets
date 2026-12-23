@@ -13,7 +13,8 @@ def main():
         z = q["oew_lb"] + pay; fuel = min(q["mtow_lb"] - z, q.get("fuel_lb", 1e9))
         g2 = perf.mission(d, a["p"], z + fuel, z)["range_nm"]
         print(d["name"])
-        for k, v in g.items(): print(f"  {k:9s} model {v:8.0f}  published {q[k]:7.0f}  error {100*(v/q[k]-1):+5.1f}%")
+        for k, v in g.items():
+            if k in q: print(f"  {k:9s} model {v:8.0f}  published {q[k]:7.0f}  error {100*(v/q[k]-1):+5.1f}%")
         print(f"  range_nm  model {g2:8.0f}  published {q['range_nm']:7.0f}  error {100*(g2/q['range_nm']-1):+5.1f}%  (using published empty weight)")
         return
     r = sizing.size(d); out = path.replace(".json", "_results.json")
